@@ -1,0 +1,48 @@
+[
+  {
+    "id": 2,
+    "title": "Mettre des pneus de Formule 1 sur une voiture : ÇA FAIT QUOI ?",
+    "description": "Améliorez votre navigation avec NordVPN : 4 mois offerts sur l'abonnement de 2 ans https://nordvpn.com/sylvainlyve ...",
+    "genre": "YouTube",
+    "year": 2026,
+    "rating": "NR",
+    "duration": "N/A",
+    "thumbnail": "https://i.ytimg.com/vi/gJbQuNFjzGE/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=gJbQuNFjzGE",
+    "featured": false,
+    "tags": [
+      "YouTube"
+    ]
+  },
+  {
+    "id": 3,
+    "title": "SOULEVER une voiture avec du SCOTCH : C&#39;est possible ?",
+    "description": "Téléchargez REVOLUT gratuitement avec le lien https://get.revolut.com/z4lF/SylvainF1 pour débloquer les 20 € en utilisant ...",
+    "genre": "YouTube",
+    "year": 2026,
+    "rating": "NR",
+    "duration": "N/A",
+    "thumbnail": "https://i.ytimg.com/vi/LsyfOtc2zGg/hqdefault.jpg",
+    "video_url": "https://www.youtube.com/watch?v=LsyfOtc2zGg",
+    "featured": false,
+    "tags": [
+      "YouTube"
+    ]
+  },
+  {
+    "id": 4,
+    "title": "bnzagr",
+    "description": "Video locale importee depuis bnzagr.mp4",
+    "genre": "Local",
+    "year": 2026,
+    "rating": "NR",
+    "duration": "N/A",
+    "thumbnail": "https://picsum.photos/seed/bnzagr.mp4/400/225",
+    "video_url": "/media/bnzagr.mp4",
+    "featured": false,
+    "tags": [
+      "Local",
+      "MP4"
+    ]
+  }
+]

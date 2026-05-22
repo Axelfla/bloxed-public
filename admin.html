@@ -1,0 +1,565 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administration - BLOXED</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red: #e50914;
+      --red-dark: #b20710;
+      --bg: #141414;
+      --surface: #1f1f1f;
+      --surface2: #2a2a2a;
+      --text: #f3f3f3;
+      --muted: #aaa;
+      --line: #3b3b3b;
+    }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+    header {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4%;
+      border-bottom: 1px solid #252525;
+      background: #0f0f0f;
+    }
+    .logo {
+      color: var(--red);
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+    main {
+      width: min(1000px, 92vw);
+      margin: 2rem auto;
+    }
+    a, button {
+      font: inherit;
+    }
+    .back {
+      color: #ddd;
+      text-decoration: none;
+      font-size: .9rem;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: .9rem;
+    }
+    h1 {
+      font-size: 1.35rem;
+      margin-bottom: .3rem;
+    }
+    h2 {
+      font-size: 1rem;
+    }
+    p {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: .9rem;
+    }
+    label {
+      display: block;
+      color: #cfcfcf;
+      font-size: .78rem;
+      font-weight: 700;
+      margin-bottom: .35rem;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    input, textarea {
+      width: 100%;
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid #4a4a4a;
+      border-radius: 6px;
+      padding: .65rem .75rem;
+      outline: none;
+    }
+    textarea {
+      min-height: 94px;
+      resize: vertical;
+      line-height: 1.4;
+    }
+    input:focus, textarea:focus {
+      border-color: var(--red);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: .7rem;
+      align-items: end;
+      margin-top: .8rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: .65rem .9rem;
+      background: var(--red);
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--red-dark); }
+    .btn.secondary {
+      background: #333;
+      border: 1px solid #555;
+    }
+    .btn.secondary:hover {
+      background: #3b3b3b;
+    }
+    .btn.danger {
+      background: #7d1117;
+    }
+    .status {
+      min-height: 1.3rem;
+      margin-top: .6rem;
+      color: #ccc;
+      font-size: .88rem;
+    }
+    .status.ok { color: #5ee38d; }
+    .status.err { color: #ff7777; }
+    .hidden { display: none; }
+    .maintenance-state {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: .35rem .6rem;
+      background: #2c2c2c;
+      color: #ddd;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .maintenance-state.on {
+      background: rgba(229, 9, 20, .2);
+      color: #fff;
+      border: 1px solid rgba(229, 9, 20, .45);
+    }
+    .users {
+      display: grid;
+      gap: .7rem;
+    }
+    .user-card {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: .8rem;
+      background: #242424;
+      border: 1px solid #393939;
+      border-radius: 8px;
+      padding: .8rem;
+    }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #fff;
+      text-transform: uppercase;
+    }
+    .user-title {
+      display: flex;
+      gap: .4rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: .25rem;
+      font-weight: 800;
+    }
+    .badge {
+      border: 1px solid #555;
+      border-radius: 999px;
+      color: #d8d8d8;
+      padding: .15rem .45rem;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .badge.red {
+      border-color: rgba(229, 9, 20, .5);
+      background: rgba(229, 9, 20, .16);
+      color: #fff;
+    }
+    .badge.warn {
+      border-color: rgba(255, 184, 77, .55);
+      background: rgba(255, 184, 77, .14);
+      color: #ffd79a;
+    }
+    .user-actions {
+      display: flex;
+      gap: .55rem;
+      align-items: end;
+      flex-wrap: wrap;
+      margin-top: .7rem;
+    }
+    .password-field {
+      min-width: min(100%, 300px);
+      flex: 1;
+    }
+    .investigation-note {
+      margin-top: .5rem;
+      color: #ffd79a;
+      font-size: .84rem;
+    }
+    .messages {
+      display: grid;
+      gap: .65rem;
+      margin-top: .9rem;
+    }
+    .message-card {
+      background: #242424;
+      border: 1px solid #393939;
+      border-radius: 8px;
+      padding: .8rem;
+    }
+    .message-head {
+      display: flex;
+      justify-content: space-between;
+      gap: .8rem;
+      align-items: center;
+      margin-bottom: .35rem;
+    }
+    .message-author {
+      color: #fff;
+      font-weight: 800;
+      font-size: .9rem;
+    }
+    .message-date {
+      color: #888;
+      font-size: .78rem;
+    }
+    .message-body {
+      white-space: pre-wrap;
+      color: #ddd;
+      font-size: .9rem;
+      margin-bottom: .65rem;
+    }
+    .btn.small {
+      padding: .45rem .65rem;
+      font-size: .8rem;
+    }
+    @media (max-width: 680px) {
+      .row { grid-template-columns: 1fr; }
+      header { align-items: flex-start; flex-direction: column; height: auto; gap: .5rem; padding: 1rem 4%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BLOXED ADMIN</div>
+    <a class="back" href="index.html">Retour au site</a>
+  </header>
+
+  <main>
+    <section class="panel" id="login-panel">
+      <h1>Connexion admin</h1>
+      <p>Mot de passe par defaut : admin</p>
+      <div class="row">
+        <div>
+          <label for="admin-password">Mot de passe</label>
+          <input id="admin-password" type="password" autocomplete="current-password" />
+        </div>
+        <button class="btn" onclick="login()">Entrer</button>
+      </div>
+      <div class="status" id="login-status"></div>
+    </section>
+
+    <section class="panel hidden" id="admin-panel">
+      <div class="panel-head">
+        <div>
+          <h1>Administration</h1>
+          <p>Gere les mots de passe, les blocages de connexion et le mode maintenance.</p>
+        </div>
+        <button class="btn secondary" onclick="logout()">Deconnexion</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="maintenance-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Maintenance</h2>
+          <p>Quand la maintenance est active, les visiteurs voient une page bloquee.</p>
+        </div>
+        <span class="maintenance-state" id="maintenance-state">Chargement</span>
+      </div>
+      <button class="btn" id="maintenance-toggle" onclick="toggleMaintenance()">Changer le mode</button>
+      <div class="status" id="maintenance-status"></div>
+    </section>
+
+    <section class="panel hidden" id="users-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Mots de passe des utilisateurs</h2>
+          <p>Les mots de passe ne sont jamais affiches. Tu peux seulement les remplacer ou les retirer, sauf pour admin.</p>
+        </div>
+        <button class="btn secondary" onclick="loadDashboard()">Actualiser</button>
+      </div>
+      <div class="users" id="users"></div>
+      <div class="status" id="users-status"></div>
+    </section>
+
+    <section class="panel hidden" id="messages-panel">
+      <div class="panel-head">
+        <div>
+          <h2>Flux de mises a jour</h2>
+          <p>Publie des messages admin conserves dans Supabase.</p>
+        </div>
+        <button class="btn secondary" onclick="loadMessages()">Actualiser</button>
+      </div>
+      <div class="row">
+        <div>
+          <label for="message-author">Auteur</label>
+          <input id="message-author" type="text" value="Admin" />
+        </div>
+        <button class="btn" onclick="publishMessage()">Publier</button>
+      </div>
+      <div style="margin-top:.8rem;">
+        <label for="message-text">Message</label>
+        <textarea id="message-text" placeholder="Exemple : Ajout de nouveaux films, correction du player, maintenance terminee..."></textarea>
+      </div>
+      <div class="messages" id="messages"></div>
+      <div class="status" id="messages-status"></div>
+    </section>
+  </main>
+
+  <script>
+    const API = '/api';
+    let adminPassword = '';
+    let maintenance = false;
+
+    async function apiFetch(path, opts = {}) {
+      const headers = {
+        'Content-Type': 'application/json',
+        ...(adminPassword ? { 'X-Admin-Password': adminPassword } : {}),
+        ...(opts.headers || {})
+      };
+      const res = await fetch(API + path, { ...opts, headers });
+      if (!res.ok) {
+        let msg = await res.text();
+        try { msg = JSON.parse(msg).error || msg; } catch (_) {}
+        throw new Error(msg);
+      }
+      return res.json();
+    }
+
+    function setStatus(id, msg, type = '') {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.className = `status ${type}`;
+    }
+
+    async function login() {
+      adminPassword = document.getElementById('admin-password').value;
+      try {
+        await apiFetch('/admin/login', { method: 'POST', body: JSON.stringify({}) });
+        document.getElementById('login-panel').classList.add('hidden');
+        document.getElementById('admin-panel').classList.remove('hidden');
+        document.getElementById('maintenance-panel').classList.remove('hidden');
+        document.getElementById('users-panel').classList.remove('hidden');
+        document.getElementById('messages-panel').classList.remove('hidden');
+        await loadDashboard();
+      } catch (e) {
+        setStatus('login-status', e.message, 'err');
+      }
+    }
+
+    function logout() {
+      adminPassword = '';
+      document.getElementById('admin-password').value = '';
+      document.getElementById('login-panel').classList.remove('hidden');
+      document.getElementById('admin-panel').classList.add('hidden');
+      document.getElementById('maintenance-panel').classList.add('hidden');
+      document.getElementById('users-panel').classList.add('hidden');
+      document.getElementById('messages-panel').classList.add('hidden');
+    }
+
+    async function loadDashboard() {
+      try {
+        const settings = await apiFetch('/settings');
+        maintenance = !!settings.maintenance;
+        renderMaintenance();
+        const users = await apiFetch('/admin/users');
+        renderUsers(users);
+        setStatus('users-status', `${users.length} profil(s) charge(s)`, 'ok');
+        await loadMessages();
+      } catch (e) {
+        setStatus('users-status', e.message, 'err');
+      }
+    }
+
+    function renderMaintenance() {
+      const state = document.getElementById('maintenance-state');
+      const toggle = document.getElementById('maintenance-toggle');
+      state.textContent = maintenance ? 'Active' : 'Desactivee';
+      state.classList.toggle('on', maintenance);
+      toggle.textContent = maintenance ? 'Desactiver la maintenance' : 'Activer la maintenance';
+    }
+
+    async function toggleMaintenance() {
+      try {
+        const data = await apiFetch('/admin/maintenance', {
+          method: 'PUT',
+          body: JSON.stringify({ maintenance: !maintenance })
+        });
+        maintenance = !!data.maintenance;
+        renderMaintenance();
+        setStatus('maintenance-status', maintenance ? 'Maintenance activee' : 'Maintenance desactivee', 'ok');
+      } catch (e) {
+        setStatus('maintenance-status', e.message, 'err');
+      }
+    }
+
+    function renderUsers(users) {
+      document.getElementById('users').innerHTML = users.map(user => {
+        const safeName = escapeHtml(user.name || 'Profil');
+        const lockedText = user.blocked ? 'Debloquer' : 'Bloquer pour enquete';
+        const blockDisabled = user.is_admin || user.protected ? 'disabled title="Ce profil ne peut pas etre bloque"' : '';
+        return `
+        <div class="user-card">
+          <div class="avatar" style="background:${escapeHtml(user.avatar || '#666')}">${safeName[0] || '?'}</div>
+          <div>
+            <div class="user-title">
+              <span>${safeName}</span>
+              ${user.is_admin ? '<span class="badge red">admin</span>' : ''}
+              ${user.protected ? '<span class="badge">protege</span>' : ''}
+              ${user.blocked ? '<span class="badge warn">recupere pour enquete</span>' : ''}
+              ${user.has_password ? '<span class="badge">mot de passe</span>' : '<span class="badge">sans mot de passe</span>'}
+            </div>
+            ${user.blocked ? '<p class="investigation-note">Ce compte a ete recupere pour enquete. La connexion est bloquee.</p>' : ''}
+            <div class="user-actions">
+              <div class="password-field">
+                <label for="pwd-${user.id}">Nouveau mot de passe</label>
+                <input id="pwd-${user.id}" type="password" autocomplete="new-password" placeholder="${user.is_admin ? 'Obligatoire pour admin' : 'Vide = retirer'}" />
+              </div>
+              <button class="btn" onclick="saveUserPassword(${user.id})">Enregistrer</button>
+              <button class="btn ${user.blocked ? 'secondary' : 'danger'}" ${blockDisabled} onclick="toggleUserBlocked(${user.id}, ${!user.blocked})">${lockedText}</button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    async function saveUserPassword(userId) {
+      const input = document.getElementById(`pwd-${userId}`);
+      try {
+        await apiFetch(`/admin/users/${userId}/password`, {
+          method: 'PUT',
+          body: JSON.stringify({ password: input.value })
+        });
+        input.value = '';
+        await loadDashboard();
+        setStatus('users-status', 'Mot de passe mis a jour', 'ok');
+      } catch (e) {
+        setStatus('users-status', e.message, 'err');
+      }
+    }
+
+    async function toggleUserBlocked(userId, blocked) {
+      try {
+        await apiFetch(`/admin/users/${userId}/blocked`, {
+          method: 'PUT',
+          body: JSON.stringify({ blocked })
+        });
+        await loadDashboard();
+        setStatus('users-status', blocked ? 'Compte bloque pour enquete' : 'Compte debloque', 'ok');
+      } catch (e) {
+        setStatus('users-status', e.message, 'err');
+      }
+    }
+
+    function formatMessageDate(value) {
+      if (!value) return '';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return value;
+      return date.toLocaleString('fr-FR');
+    }
+
+    function escapeHtml(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function renderMessages(messages) {
+      const wrap = document.getElementById('messages');
+      if (!messages.length) {
+        wrap.innerHTML = '<p>Aucun message pour le moment.</p>';
+        return;
+      }
+      wrap.innerHTML = messages.map(item => `
+        <div class="message-card">
+          <div class="message-head">
+            <span class="message-author">${escapeHtml(item.author || 'Admin')}</span>
+            <span class="message-date">${escapeHtml(formatMessageDate(item.created_at))}</span>
+          </div>
+          <div class="message-body">${escapeHtml(item.message || '')}</div>
+          <button class="btn danger small" onclick="deleteMessage(${item.id})">Supprimer</button>
+        </div>
+      `).join('');
+    }
+
+    async function loadMessages() {
+      try {
+        const messages = await apiFetch('/admin/messages');
+        renderMessages(messages);
+        setStatus('messages-status', `${messages.length} message(s) charge(s)`, 'ok');
+      } catch (e) {
+        document.getElementById('messages').innerHTML = '';
+        setStatus('messages-status', e.message, 'err');
+      }
+    }
+
+    async function publishMessage() {
+      const author = document.getElementById('message-author').value;
+      const message = document.getElementById('message-text').value;
+      try {
+        await apiFetch('/admin/messages', {
+          method: 'POST',
+          body: JSON.stringify({ author, message })
+        });
+        document.getElementById('message-text').value = '';
+        await loadMessages();
+        setStatus('messages-status', 'Message publie', 'ok');
+      } catch (e) {
+        setStatus('messages-status', e.message, 'err');
+      }
+    }
+
+    async function deleteMessage(messageId) {
+      try {
+        await apiFetch(`/admin/messages/${messageId}`, { method: 'DELETE' });
+        await loadMessages();
+        setStatus('messages-status', 'Message supprime', 'ok');
+      } catch (e) {
+        setStatus('messages-status', e.message, 'err');
+      }
+    }
+
+    document.getElementById('admin-password').addEventListener('keydown', event => {
+      if (event.key === 'Enter') login();
+    });
+  </script>
+</body>
+</html>
+

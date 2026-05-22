@@ -1,0 +1,32 @@
+[
+  {
+    "id": 0,
+    "name": "admin",
+    "avatar": "#e50914",
+    "password_hash": "a86dcccccbe653932df6eca941bc104b0e5bb795a6c9292f7749d18797a5265c",
+    "password_salt": "admin-default-salt-2026",
+    "is_admin": true,
+    "protected": true
+  },
+  {
+    "id": 1,
+    "name": "lol",
+    "avatar": "#e50914",
+    "password_hash": null,
+    "password_salt": null
+  },
+  {
+    "id": 2,
+    "name": "Alex",
+    "avatar": "#e50914",
+    "password_hash": "871ec61ff725d88a89cda09830a4d0983dda76474c8725010b6343cd2a11b3f6",
+    "password_salt": "6f4eca6336ae91940dd632ada9668b73"
+  },
+  {
+    "id": 3,
+    "name": "Alexej",
+    "avatar": "#b22222",
+    "password_hash": null,
+    "password_salt": null
+  }
+]

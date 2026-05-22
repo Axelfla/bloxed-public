@@ -1,0 +1,5 @@
+﻿[[redirects]]
+from = "/api/*"
+to = "http://176.136.79.20:36884/api/:splat"
+status = 200
+force = true
